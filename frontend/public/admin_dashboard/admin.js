@@ -1,4 +1,4 @@
-// Upload Video
+
 document.getElementById("videoUploadForm").addEventListener("submit", async (e) => {
   e.preventDefault();
 
@@ -11,7 +11,7 @@ document.getElementById("videoUploadForm").addEventListener("submit", async (e) 
     });
 
     const data = await res.json();
-    alert(data.message); // show success
+    alert(data.message); 
     e.target.reset();
 
   } catch (err) {
@@ -20,7 +20,6 @@ document.getElementById("videoUploadForm").addEventListener("submit", async (e) 
   }
 });
 
-// Upload PDF
 document.getElementById("pdfUploadForm").addEventListener("submit", async (e) => {
   e.preventDefault();
 
@@ -41,7 +40,6 @@ document.getElementById("pdfUploadForm").addEventListener("submit", async (e) =>
     alert("PDF upload failed");
   }
 });
-// Add Question
 const questionForm = document.getElementById("questionForm");
 
 if (questionForm) {
@@ -65,7 +63,7 @@ if (questionForm) {
     questionForm.reset();
   });
 }
- // Logout
+ 
   window.logout = function () {
     localStorage.clear();
     window.location.href = "../index.html";

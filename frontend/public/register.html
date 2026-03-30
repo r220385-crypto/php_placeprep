@@ -84,13 +84,12 @@
   <input type="email" id="email" placeholder="Email">
   <input type="password" id="password" placeholder="Password">
 
-  <!-- Role selection -->
   <select id="role">
     <option value="student">Student</option>
     <option value="admin">Admin</option>
   </select>
 
-  <button onclick="register()">Register</button>
+  <button id="registerBtn" type="button">Register</button>
 
   <p style="margin-top:10px;">
     <a href="index.html">Back to Login</a>
@@ -98,37 +97,54 @@
 
 </div>
 <script>
-async function register() {
-  const name = document.getElementById("name").value;
-  const email = document.getElementById("email").value;
-  const password = document.getElementById("password").value;
+const API_BASE = 'http://127.0.0.1:5000';
+console.log('API_BASE:', API_BASE);
 
-  const role = "user"; // ✅ force student
+async function register() {
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value.trim();
+  const role = 'user';
 
   if (!name || !email || !password) {
-    alert("Please fill all fields");
+    alert('Please fill all fields');
     return;
   }
 
   try {
-    const res = await fetch("http://localhost:5000/api/auth/register", {
-      method: "POST",
+    console.log('Attempting register...');
+    const response = await fetch(`${API_BASE}/api/auth/register`, {
+      method: 'POST',
       headers: {
-        "Content-Type": "application/json"
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
       },
       body: JSON.stringify({ name, email, password, role })
     });
 
-    const data = await res.json();
+    console.log('Response status:', response.status);
 
-    alert(data.message);
-    window.location.href = "index.html";
+    if (!response.ok) {
+      console.error('HTTP error:', response.status);
+      const data = await response.json().catch(() => ({ message: 'Server error' }));
+      alert(data.message || `Registration failed (${response.status})`);
+      return;
+    }
 
+    const data = await response.json();
+    console.log('Registration successful:', data);
+    alert(data.message || 'Registered successfully');
+    window.location.href = 'index.html';
   } catch (err) {
-    console.error(err);
-    alert("Error registering");
+    console.error('Register error:', err);
+    alert(`Cannot connect to backend at ${API_BASE}\n\nError: ${err.message}\n\nMake sure PHP server is running on port 5000`);
   }
 }
+
+document.getElementById('registerBtn').addEventListener('click', register);
+document.getElementById('password').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') register();
+});
 </script>
 </body>
 </html>

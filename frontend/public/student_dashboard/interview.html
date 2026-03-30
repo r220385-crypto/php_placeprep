@@ -6,14 +6,12 @@
 
 <style>
 
-/* Background (soft aesthetic) */
 body {
   margin: 0;
   font-family: 'Segoe UI', sans-serif;
   background: #9cffef; /* soft beige */
 }
 
-/* Navbar */
 .navbar {
   display: flex;
   justify-content: space-between;
@@ -39,7 +37,6 @@ body {
   color: #84a98c; /* soft green */
 }
 
-/* Buttons */
 .logout-btn, .mode-btn {
   padding: 6px 12px;
   border: none;
@@ -56,7 +53,6 @@ body {
   background: #cad2c5;
 }
 
-/* Content */
 .container {
   padding: 40px;
   max-width: 900px;
@@ -69,7 +65,6 @@ h2 {
   margin-bottom: 30px;
 }
 
-/* Cards */
 .card {
   background: #ffffff;
   border-radius: 12px;
@@ -91,7 +86,6 @@ h2 {
   color: #555;
 }
 
-/* Links */
 .links a {
   display: inline-block;
   margin: 6px 6px 0 0;
@@ -107,13 +101,11 @@ h2 {
   background: #2b3ca0;
 }
 
-/* Tips list */
 ul {
   padding-left: 20px;
   color: #555;
 }
 
-/* Dark Mode */
 body.dark {
   background: #1b1b1b;
   color: #eee;
@@ -138,7 +130,6 @@ body.dark h2 {
 
 <body>
 
-<!-- Navbar -->
 <nav class="navbar">
   <h2 style="color:white">PlacementPrep</h2>
 
@@ -154,11 +145,9 @@ body.dark h2 {
   </ul>
 </nav>
 
-<!-- Content -->
 <div class="container">
   <h2>Interview Preparation</h2>
 
-  <!-- HR Round -->
   <div class="card">
     <h3>🧑‍💼 HR Interview Questions</h3>
     <p>Prepare common HR questions like "Tell me about yourself", strengths, weaknesses.</p>
@@ -168,7 +157,6 @@ body.dark h2 {
     </div>
   </div>
 
-  <!-- Technical -->
   <div class="card">
     <h3>💻 Technical Interview</h3>
     <p>Core subjects like DBMS, OS, CN, OOPS.</p>
@@ -179,7 +167,6 @@ body.dark h2 {
     </div>
   </div>
 
-  <!-- Coding -->
   <div class="card">
     <h3>👨‍💻 Coding Interviews</h3>
     <p>Practice coding problems asked in interviews.</p>
@@ -189,7 +176,6 @@ body.dark h2 {
     </div>
   </div>
 
-  <!-- Tips -->
   <div class="card">
     <h3>🎯 Interview Tips</h3>
     <p>Important tips to crack interviews successfully.</p>
@@ -203,7 +189,6 @@ body.dark h2 {
 
 </div>
 
-<!-- JS -->
 <script>
 function logout(){
   localStorage.clear();

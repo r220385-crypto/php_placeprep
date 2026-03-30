@@ -5,7 +5,6 @@
   <title>Mock Tests</title>
 
   <style>
-/* Background */
 body {
   margin: 0;
   font-family: 'Segoe UI', sans-serif;
@@ -13,7 +12,6 @@ body {
   min-height: 100vh;
 }
 
-/* Navbar */
 .navbar {
   display: flex;
   justify-content: space-between;
@@ -73,7 +71,6 @@ body {
   background: #e0a800;
 }
 
-/* Content */
 .container {
   padding: 40px;
   max-width: 900px;
@@ -86,7 +83,6 @@ h2 {
   margin-bottom: 30px;
 }
 
-/* Cards */
 .card {
   background: linear-gradient(135deg, #f7faf6, #f6f5f7);
   backdrop-filter: blur(12px);
@@ -110,7 +106,6 @@ h2 {
   color: #0f0f0f;
 } 
 
-/* Button */
 .btn {
   display: inline-block;
   margin-top: 10px;
@@ -126,7 +121,6 @@ h2 {
   background: linear-gradient(45deg, #218838, #1aa179);
 }
 
-/* Dark Mode */
 body.dark {
   background: linear-gradient(135deg, #1e1e2f, #121212);
 }
@@ -151,7 +145,6 @@ body.dark h2 {
 
 <body>
 
-<!-- Navbar -->
 <nav class="navbar">
   <h2 style="color:white">PlacementPrep</h2>
 
@@ -167,11 +160,9 @@ body.dark h2 {
   </ul>
 </nav>
 
-<!-- Content -->
 <div class="container">
   <h2>Mock Tests</h2>
 
-  <!-- Aptitude -->
   <div class="card">
     <h3>Aptitude Mock Tests</h3>
     <p>Practice quantitative aptitude and logical reasoning.</p>
@@ -183,7 +174,6 @@ body.dark h2 {
   </button>
   </div>
 
-  <!-- DSA -->
   <div class="card">
     <h3>DSA Mock Tests</h3>
     <p>Practice coding and data structures.</p>
@@ -195,7 +185,6 @@ body.dark h2 {
   </button>
   </div>
 
-  <!-- Company Based -->
   <div class="card">
     <h3>Company Based Tests</h3>
     <p>Prepare for TCS, Infosys, Wipro, etc.</p>
@@ -206,7 +195,6 @@ body.dark h2 {
 
 </div>
 
-<!-- JS -->
 <script>
 
 function logout(){
@@ -232,7 +220,7 @@ if(localStorage.getItem("mode") === "dark"){
 }
 
 function startTest(topic) {
-  console.log("Clicked:", topic); // 👈 debug
+  console.log("Clicked:", topic); 
 
   localStorage.setItem("testTopic", topic);
   window.location.href = "mock_test_system.html";

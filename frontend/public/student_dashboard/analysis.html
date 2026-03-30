@@ -13,7 +13,6 @@ body {
   background: linear-gradient(135deg, #00c9ff, #92fe9d);
 }
 
-/* Navbar */
 .navbar {
   display: flex;
   justify-content: space-between;
@@ -33,12 +32,10 @@ body {
   text-decoration: none;
 }
 
-/* Container */
 .container {
   padding: 30px;
 }
 
-/* Cards */
 .stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -56,7 +53,6 @@ body {
   margin: 10px 0;
 }
 
-/* Chart */
 .chart-box {
   background: white;
   margin-top: 30px;
@@ -68,7 +64,6 @@ body {
 
 <body>
 
-<!-- Navbar -->
 <nav class="navbar">
   <h2>PlacementPrep</h2>
   <ul class="nav-links">
@@ -84,7 +79,6 @@ body {
 
   <h2>📊 Performance Analysis</h2>
 
-  <!-- Stats -->
   <div class="stats">
     <div class="card">
       <h4>Tests Taken</h4>
@@ -107,7 +101,6 @@ body {
     </div>
   </div>
 
-  <!-- Chart -->
   <div class="chart-box">
     <canvas id="myChart"></canvas>
   </div>
@@ -162,7 +155,6 @@ async function loadAnalysis() {
   }
 }
 
-// ✅ CALL FUNCTION
 loadAnalysis();
 </script>
 </body>

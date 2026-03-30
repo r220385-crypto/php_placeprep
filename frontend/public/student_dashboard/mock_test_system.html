@@ -88,16 +88,15 @@ let currentIndex = 0;
 let score = 0;
 let selected = null;
 
-// ✅ Load questions from backend
 async function loadQuestions() {
   const topic = localStorage.getItem("testTopic");
-  console.log("Topic:", topic); // 👈 DEBUG
+  console.log("Topic:", topic); 
 
   try {
     const res = await fetch(`http://localhost:5000/api/user/questions/${topic}`);
     const data = await res.json();
 
-    console.log("Questions:", data); // 👈 DEBUG
+    console.log("Questions:", data);
 
     questions = data;
 
@@ -114,7 +113,6 @@ async function loadQuestions() {
   }
 }
 
-// ✅ Show question
 function showQuestion() {
   selected = null;
 
@@ -133,7 +131,6 @@ function showQuestion() {
   document.getElementById("options").innerHTML = optionsHTML;
 }
 
-// ✅ Next question
 function nextQuestion() {
   const selectedOption = document.querySelector('input[name="opt"]:checked');
 
@@ -157,7 +154,6 @@ function nextQuestion() {
   }
 }
 
-// ✅ Finish test
 async function finishTest() {
   document.getElementById("quizBox").style.display = "none";
   document.getElementById("resultBox").style.display = "block";
@@ -168,7 +164,6 @@ async function finishTest() {
   document.getElementById("resultText").innerText =
     `You scored ${score} / ${total} (${percent}%)`;
 
-  // ✅ Save result to backend
   try {
     await fetch("http://localhost:5000/api/user/save-result", {
       method: "POST",
@@ -187,12 +182,10 @@ async function finishTest() {
   }
 }
 
-// ✅ Go back
 function goHome() {
   window.location.href = "student_dashboard.html";
 }
 
-// Load on start
 loadQuestions();
 </script>
 
