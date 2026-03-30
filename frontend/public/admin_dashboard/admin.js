@@ -49,18 +49,25 @@ if (questionForm) {
     const formData = new FormData(questionForm);
     const data = Object.fromEntries(formData.entries());
 
-    const res = await fetch("http://localhost:5000/api/admin/add-question", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(data)
-    });
+    try {
+      const res = await fetch("http://localhost:5000/api/admin/add-question", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+      });
 
-    const result = await res.json();
+      const result = await res.json();
+      document.getElementById("questionStatus").innerText = result.message || "Request completed";
 
-    document.getElementById("questionStatus").innerText = result.message;
-    questionForm.reset();
+      if (res.ok) {
+        questionForm.reset();
+      }
+    } catch (err) {
+      console.error(err);
+      document.getElementById("questionStatus").innerText = "Failed to add question";
+    }
   });
 }
  

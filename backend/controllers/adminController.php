@@ -82,7 +82,7 @@ function addQuestionController(mysqli $db): void
     $correctOption = (int)($body['correct_option'] ?? 0);
     $topic = (string)($body['topic'] ?? '');
 
-    $stmt->bind_param('sssssiss', $question, $option1, $option2, $option3, $option4, $correctOption, $topic);
+    $stmt->bind_param('sssssis', $question, $option1, $option2, $option3, $option4, $correctOption, $topic);
     $ok = $stmt->execute();
     $stmt->close();
 
